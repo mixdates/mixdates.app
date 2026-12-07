@@ -1,40 +1,128 @@
- <!-- MIXDATES SPLASH SCREEN -->
-<div id="splash">
-  <div class="splash-logo">💎</div>
-  <h1 class="splash-name">MixDates</h1>
-  <p class="splash-tag">Anytime. Anywhere.</p>
-  <p class="splash-soul">Match Your Soul Mates NOW</p>
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MixDates - Dating, Marriage & Business Ads Worldwide</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:Arial,sans-serif;color:white;background:#050510;overflow-x:hidden}
+canvas#stars{position:fixed;top:0;left:0;z-index:0}
+.sky{position:relative;z-index:1;text-align:center;padding:25px 12px}
+.logo{width:135px;height:135px;margin:10px auto;background:radial-gradient(circle at 30% 30%,#ff5ea8,#e91e63,#7a0c33);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:52px;font-weight:900;box-shadow:0 0 40px #ff2e88,0 0 90px #ff2e88;position:relative;overflow:hidden}
+.logo:after{content:"";position:absolute;top:0;left:-80%;width:50%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.95),transparent);transform:skewX(-20deg);animation:shine 2.5s infinite}
+@keyframes shine{0%{left:-80%}60%,100%{left:130%}}
+.moon{font-size:48px;filter:drop-shadow(0 0 18px #fff9a0)}
+.cloud{position:absolute;background:white;opacity:.14;border-radius:50px;height:35px;animation:move 25s linear infinite}
+.c1{width:180px;top:140px;left:-200px}.c2{width:240px;top:230px;left:-300px;animation-duration:35s}.c3{width:150px;top:90px;left:-200px;animation-duration:20s}
+@keyframes move{to{left:110%}}
+h1{font-size:46px}.sub{font-size:17px;opacity:.9;margin:8px}
+.btn{display:inline-block;background:#ff2e88;color:white;padding:15px 26px;border-radius:30px;text-decoration:none;font-weight:bold;margin:8px 4px}
+.btn2{background:white;color:#e91e63}.btnGold{background:#ffb300;color:#222}.btnGreen{background:#0a7a42}.btnBlue{background:#0070ba}
+.tabs{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:15px}
+.tab{background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.4);padding:10px 16px;border-radius:25px;cursor:pointer;font-size:14px}
+.tab.active{background:#ff2e88;border-color:#ff2e88}
+.card{background:#fff;color:#222;max-width:560px;margin:18px auto;padding:22px;border-radius:20px;text-align:left}
+.card h2{text-align:center;color:#e91e63;margin-bottom:8px}
+.card h2.gold{color:#b88600}.card h2.green{color:#0a7a42}
+input,select,textarea{width:100%;padding:13px;margin:8px 0;border:1px solid #ddd;border-radius:12px;font-family:Arial}
+.profiles{display:flex;gap:12px;overflow-x:auto;padding:10px}
+.p{min-width:155px;background:#f8f8f8;border-radius:15px;padding:10px;text-align:center}
+.p img{width:100%;height:135px;object-fit:cover;border-radius:12px}
+.badge{display:inline-block;background:#e91e63;color:white;font-size:11px;padding:3px 8px;border-radius:10px;margin-top:5px}
+.badge2{background:#0a7a42}.badge3{background:#6a0dad}.badgeGold{background:#ffb300;color:#222}
+.section{max-width:560px;margin:18px auto;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.25);border-radius:20px;padding:18px}
+.priceBox{background:linear-gradient(135deg,#fff8e1,#ffe27a);border:2px solid #ffb300;border-radius:18px;padding:18px;text-align:center;color:#222;margin:10px 0}
+.progress{height:18px;background:#eee;border-radius:10px;overflow:hidden;margin:10px 0}
+.progress div{height:100%;width:95%;background:linear-gradient(90deg,#ff2e88,#ffb300);color:white;font-size:12px;line-height:18px;text-align:center}
+.earnBox{background:#e8f5e9;border:1px solid #0a7a42;border-radius:15px;padding:14px;margin:10px 0;color:#222}
+.payBox{background:#f0f7ff;border:2px solid #0070ba;border-radius:15px;padding:15px;margin:12px 0;color:#222;text-align:center}
+</style>
+</head>
+<body>
+<canvas id="stars"></canvas>
+<div class="cloud c1"></div><div class="cloud c2"></div><div class="cloud c3"></div>
+<div class="sky">
+<div class="logo">MD</div>
+<div class="moon">🌙</div>
+<h1>MixDates</h1>
+<p class="sub">Worldwide • Dating • Marriage • Friendship • Business</p>
+<p style="opacity:.8;font-size:14px">Love Has No Borders • All People • All Love 🌍</p>
+<a class="btn" href="#join">Create Account - FREE</a>
+<a class="btn btn2" href="#people">Explore People</a>
+<a class="btn btnGold" href="#ads">📢 Post Business Ad - $19.99</a>
+
+<div class="section">
+<h3>Choose What You Are Looking For</h3>
+<div class="tabs">
+<div class="tab active" onclick="setTab(this,'All Dates')">💘 All Dates</div>
+<div class="tab" onclick="setTab(this,'Man to Woman')">👨‍❤️‍👩 Man to Woman</div>
+<div class="tab" onclick="setTab(this,'Woman to Man')">👩‍❤️‍👨 Woman to Man</div>
+<div class="tab" onclick="setTab(this,'Man to Man')">👨‍❤️‍👨 Man to Man</div>
+<div class="tab" onclick="setTab(this,'Woman to Woman')">👩‍❤️‍👩 Woman to Woman</div>
+<div class="tab" onclick="setTab(this,'Marriage')">💍 Marriage</div>
+<div class="tab" onclick="setTab(this,'Single Souls')">🕊️ Single Souls</div>
+<div class="tab" onclick="setTab(this,'Business Investors')">💼 Business Investors</div>
+</div>
+<p id="tabInfo" style="font-size:14px">Showing: All Dates - Everyone is welcome.</p>
 </div>
 
-<style>
-#splash{
-  position:fixed; inset:0; z-index:9999;
-  background: radial-gradient(circle at center, #1a0f2e 0%, #000 70%);
-  display:flex; flex-direction:column; align-items:center; justify-content:center;
-  text-align:center; animation: splashOut 0.5s ease 1.7s forwards;
-}
-.splash-logo{
-  font-size:90px; animation: zoom 1.2s ease-in-out infinite;
-  filter: drop-shadow(0 0 25px gold);
-}
-.splash-name{
-  font-size:48px; margin:10px 0 0; letter-spacing:3px;
-  background: linear-gradient(90deg,#fff,#ffd700,#fff,#ffd700,#fff);
-  background-size:200% auto; -webkit-background-clip:text; -webkit-text-fill-color:transparent;
-  animation: shine 2.5s linear infinite, breathe 3s ease-in-out infinite;
-}
-.splash-tag{ color:#fff; letter-spacing:4px; font-size:14px; margin:8px 0 0; text-transform:uppercase; }
-.splash-soul{
-  color:#ffd700; font-size:20px; font-weight:bold; margin:6px 0 0;
-  animation: breathe 3s ease-in-out infinite;
-}
-@keyframes zoom{ 0%,100%{ transform:scale(1);} 50%{ transform:scale(1.15);} }
-@keyframes shine{ to{ background-position:200% center; } }
-@keyframes breathe{ 0%,100%{ opacity:.7; transform:scale(1);} 50%{ opacity:1; transform:scale(1.03);} }
-@keyframes splashOut{ to{ opacity:0; visibility:hidden; } }
-</style>
+<div class="card" id="people"><h2>🔥 People Worldwide</h2><div class="profiles">
+<div class="p"><img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=400"><b>Fatou, 24</b><br>🇬🇲 Banjul<br><span class="badge">Single Soul • Marriage</span></div>
+<div class="p"><img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400"><b>Lamin, 27</b><br>🇬🇲 Serrekunda<br><span class="badge">Dating</span></div>
+<div class="p"><img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=400"><b>Sophia, 23</b><br>🇺🇸 New York<br><span class="badge">Dating</span></div>
+<div class="p"><img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=400"><b>David, 29</b><br>🇬🇧 London<br><span class="badge badge2">Investor</span></div>
+<div class="p"><img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=400"><b>Aisha, 26</b><br>🇳🇬 Lagos<br><span class="badge badge3">Marriage</span></div>
+<div class="p"><img src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=400"><b>James, 31</b><br>🇺🇸 Texas<br><span class="badge badge2">Investor</span></div>
+</div></div>
 
+<div class="card" id="investors"><h2 class="green">💼 For Business Investors</h2><p style="text-align:center;font-size:14px;color:#555">Investors create an account to meet founders, partners & business owners worldwide.</p><br><p>✅ Verified Investors<br>✅ Business Partnerships<br>✅ Startups • Real Estate • Import/Export<br>✅ Safe & Professional</p><a class="btn btnGreen" href="#join" style="display:block;text-align:center">Join as Investor - FREE</a></div>
+
+<div class="card" id="ads"><h2 class="gold">📢 MixDates Business Ads - $19.99</h2>
+<div class="priceBox"><div style="font-size:36px;font-weight:900">$19.99 <span style="font-size:16px">/ per Ad</span></div><div>Post Your Ad • Millions of Views Worldwide 🌍</div><div style="font-size:13px;margin-top:6px">⭐ NEXT PHASE: 95% Complete - Real Payment LIVE</div><div class="progress"><div>95% DONE</div></div></div>
+<p><b>What You Get:</b><br>✅ Your Ad shown to Millions on MixDates<br>✅ Photo + Video + WhatsApp / Link<br>✅ Top Placement for 30 Days<br>✅ Earn From Views - Monthly Payout</p>
+<div class="earnBox"><b>💰 Earn From Views - Monthly</b><br>Your ad earns money every time people view it.<br><br>Views: <input type="number" id="views" value="100000" oninput="calcEarn()"><br><b>Estimated Monthly Earnings: <span id="earnOut" style="color:#0a7a42">$500.00</span></b><br><span style="font-size:12px">$0.005 per view • Paid Monthly • 80% Revenue to You</span></div>
+<h3 style="text-align:center;margin-top:10px">Upload Your Ad</h3>
+<input id="bizName" placeholder="Business Name">
+<input id="bizWhat" placeholder="What do you sell? e.g. Clothes, Real Estate, Restaurant">
+<textarea id="bizDesc" placeholder="Describe your Ad - What should millions see?"></textarea>
+<input type="file" accept="image/*,video/*">
+<input id="bizLink" placeholder="Your Link / WhatsApp / Website">
+<select><option>Ad Category: General Business</option><option>Ad Category: Fashion</option><option>Ad Category: Real Estate</option><option>Ad Category: Food / Restaurant</option><option>Ad Category: Services</option><option>Ad Category: Dating Event</option></select>
+
+<div class="payBox"><b>💳 STEP 1 - PAY $19.99</b><br><span style="font-size:13px">Choose how to pay - then send screenshot on WhatsApp</span><br><br>
+<a class="btn btnBlue" href="https://paypal.me/YOURPAYPALNAME/19.99" target="_blank" style="display:block">Pay with PayPal - $19.99</a>
+<a class="btn btnGreen" href="https://wa.me/220YOURNUMBER?text=Hi%20MixDates!%20I%20paid%20$19.99%20for%20my%20Business%20Ad.%20My%20business%20is:" target="_blank" style="display:block">Pay with Wave / Orange Money - WhatsApp Us</a>
+<p style="font-size:12px;margin-top:8px">👉 REPLACE: YOURPAYPALNAME with your PayPal name<br>👉 REPLACE: 220YOURNUMBER with your WhatsApp number</p>
+</div>
+
+<a class="btn btnGold" href="#" onclick="submitAd();return false" style="display:block;text-align:center">STEP 2 - Submit My Ad After Payment 🚀</a>
+<div id="myAds" style="background:#fff8e1;border-radius:12px;padding:12px;margin-top:10px;font-size:13px;display:none"></div>
+<p style="text-align:center;font-size:12px;color:#888">Ad goes live after payment confirmation • Earn monthly</p>
+</div>
+
+<div class="card" id="join"><h2>Create Your Professional Account</h2>
+<input id="name" placeholder="Full Name">
+<input placeholder="Age (18+)">
+<select id="iam"><option>I am: Man</option><option>I am: Woman</option><option>I am: Non-binary</option></select>
+<select id="looking"><option>Looking for: Man to Woman</option><option>Looking for: Woman to Man</option><option>Looking for: Man to Man</option><option>Looking for: Woman to Woman</option><option>Looking for: Everyone / All Dates</option></select>
+<select id="purpose"><option>Purpose: Dating</option><option>Purpose: Single Soul - Relationship</option><option>Purpose: Marriage</option><option>Purpose: Friendship</option><option>Purpose: Business Investor</option><option>Purpose: Business Partnership</option><option>Purpose: Business Ads - $19.99</option></select>
+<input placeholder="City / Country">
+<input placeholder="Email">
+<a class="btn" href="#" onclick="createAcc();return false" style="display:block;text-align:center">Create Account - FREE</a>
+<p style="text-align:center;font-size:12px;color:#888">Professional • Safe • Verified • 18+ • Worldwide</p></div>
+<p style="opacity:.7">© 2026 MixDates • Dating • Marriage • Business Ads • Worldwide</p>
+</div>
 <script>
-setTimeout(()=>{ document.getElementById('splash').style.display='none'; }, 2200);
+const c=document.getElementById('stars');const x=c.getContext('2d');let W,H,stars=[];
+function resize(){W=c.width=innerWidth;H=c.height=innerHeight;stars=[];for(let i=0;i<1200;i++){stars.push({x:Math.random()*W,y:Math.random()*H,r:Math.random()*1.8+.2,s:Math.random()*3+1})}}
+resize();addEventListener('resize',resize);
+function draw(){x.clearRect(0,0,W,H);stars.forEach(s=>{s.x+=s.s;s.y+=s.s*0.2;if(s.x>W)s.x=0;if(s.y>H)s.y=0;x.fillStyle='white';x.globalAlpha=Math.random();x.beginPath();x.arc(s.x,s.y,s.r,0,Math.PI*2);x.fill()});x.globalAlpha=1;requestAnimationFrame(draw)}draw();
+function setTab(el,val){document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));el.classList.add('active');document.getElementById('tabInfo').innerText='Showing: '+val+' - Everyone is welcome on MixDates.'}
+function createAcc(){let n=document.getElementById('name').value||'Friend';let p=document.getElementById('purpose').value;alert('Welcome '+n+'! Your '+p+' account is created on MixDates.');}
+function calcEarn(){let v=parseInt(document.getElementById('views').value)||0;let e=v*0.005;document.getElementById('earnOut').innerText='$'+e.toFixed(2);}
+calcEarn();
+function submitAd(){let b=document.getElementById('bizName').value||'Your Business';let w=document.getElementById('bizWhat').value||'Business';let box=document.getElementById('myAds');box.style.display='block';box.innerHTML='<b>✅ Ad Received: '+b+'</b><br>'+w+'<br>Status: <b style="color:#e67e00">⏳ Waiting for Payment Confirmation</b><br>Views: 0 • Earnings: $0.00<br><br>Next: Send payment screenshot on WhatsApp and we will approve in minutes!';alert('Ad Received! Send payment screenshot on WhatsApp to go LIVE to millions.');}
 </script>
-<!-- END SPLASH -->
+</body>
+</html>
